@@ -1,4 +1,4 @@
-import Company from "../models/Company.model.js";
+import Company from "../models/company.model.js";
 export const registerCompany = async (req, res) => {
   try {
     const  {companyName,description} = req.body;
@@ -28,7 +28,9 @@ export const registerCompany = async (req, res) => {
       success:true
     });
   } catch (error) {
-    console.log(error);
+    res.status(500).json({message:"Error occurred while registering company",
+      success:false
+    })
   }
 }
 
@@ -48,7 +50,9 @@ export const getAllCompanies = async (req, res) => {
 
   }
     catch (error) { 
-      console.log(error); 
+      res.status(500).json({message:"Error occurred while fetching companies",
+        success:false
+      })
     }
   }
 
@@ -66,7 +70,9 @@ export const getCompanyById = async (req, res) => {
       company
     });
   } catch (error) {
-    console.log(error);
+    res.status(500).json({message:"Error occurred while fetching company",
+      success:false
+    })
   }
 }
 
@@ -88,7 +94,9 @@ export const updateCompany = async (req,res)=>{
       company
     });
   } catch (error) {
-    console.log(error);
+    res.status(500).json({message:"Error occurred while updating company",
+      success:false
+    })
   }
 }
 

@@ -33,10 +33,12 @@ export const register = async (req,res)=>{
 
 
   } catch (error) {
-    return res.status(500).json({message:"Error occurred while registering user",
+    console.log("REGISTER ERROR:", error.message);
+    return res.status(500).json({message: error.message,
       success:false
     })
   };
+
 
 
 }

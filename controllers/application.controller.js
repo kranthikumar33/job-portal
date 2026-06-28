@@ -25,9 +25,6 @@ export const applyJob = async (req, res) => {
       job: jobId,
     });
     console.log("Found job:", job); // 👈 add this
-    if (!job) {
-      return res.status(404).json({ message: "Job not found" });
-    }
 
     job.applications.push(newapplication._id);
     await job.save();
