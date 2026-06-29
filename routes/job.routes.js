@@ -8,9 +8,9 @@ import { postJob, getAllJobs, getJobById, getAdminJob } from "../controllers/job
 const router = express.Router();
 
 router.route("/post").post(authenticateToken, postJob);
-router.route("/get").get(authenticateToken, getAllJobs);
+router.route("/get").get(getAllJobs);
 router.route("/getadminjobs").get(authenticateToken, getAdminJob);
-router.route("/get/:id").get(authenticateToken, getJobById);
+router.route("/get/:id").get(getJobById);
 
 export default router;
 
