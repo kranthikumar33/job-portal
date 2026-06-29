@@ -77,3 +77,18 @@ export const getAdminJob = async (req, res) => {
     res.status(500).json({ message: "Server error", success: false });
   }
 };
+
+export const deleteJob = async (req, res) => {
+  try {
+    const job = await Job.findOneAndDelete({
+      _id: req.params.id,
+      created_by: req.id, // ensure recruiter can only delete their own jobs
+    });
+    if (!job) {
+      return res.status(404).json({ message: "Job not found", success: false });
+    }
+    res.status(200).json({ message: "Job deleted successfully", success: true });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", success: false });
+  }
+};
