@@ -115,6 +115,18 @@ export const logout = async (req, res) => {
   }
 };
 
+export const getMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.id).select("-password");
+    if (!user) {
+      return res.status(404).json({ message: "User not found", success: false });
+    }
+    return res.status(200).json({ user, success: true });
+  } catch (error) {
+    return res.status(500).json({ message: "Error occurred while fetching user", success: false });
+  }
+};
+
 export const updateProfile = async (req, res) => {
   try {
     const { fullname, email, phoneNumber, bio, skills } = req.body;

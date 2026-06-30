@@ -18,12 +18,11 @@ const companySchema = new mongoose.Schema({
   logo:{
     type:String,//url for logo
   },
-  userId:[{
+  userId:{
     type:mongoose.Schema.Types.ObjectId,
     ref:"User",
     required:true
   },
-  ],
   employees:[{
     type:mongoose.Schema.Types.ObjectId,
     ref:"Employee"

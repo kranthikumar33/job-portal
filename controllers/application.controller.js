@@ -24,7 +24,7 @@ export const applyJob = async (req, res) => {
       applicant: userId,
       job: jobId,
     });
-    console.log("Found job:", job); // 👈 add this
+    console.log("Found job:", job); 
 
     job.applications.push(newapplication._id);
     await job.save();
@@ -63,7 +63,7 @@ export const getAppliedJobs = async (req, res) => {
 export const getApplicants = async (req, res) => {
   try {
     const jobId = req.params.id;
-    console.log("jobId:", jobId); // 👈
+    console.log("jobId:", jobId); 
 
     const job = await Job.findById(jobId).populate({
   path: "applications",
@@ -73,8 +73,8 @@ export const getApplicants = async (req, res) => {
   }
 });
 
-    console.log("job:", job);                           // 👈
-    console.log("job.applications:", job.applications); // 👈
+    console.log("job:", job);                           
+    console.log("job.applications:", job.applications); 
 
     if (!job) {
       return res.status(404).json({ message: "Job not found", success: false });

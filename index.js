@@ -20,7 +20,10 @@ app.use(express.urlencoded({extended:true}))
 app.use(cookieParser());
 
 const corsOptions={
-  origin: ['http://localhost:5173'],
+  origin: [
+    'http://localhost:5173',      // local dev frontend
+    process.env.CLIENT_URL,       // deployed frontend (set this in Render's env vars)
+  ].filter(Boolean),
   credentials:true,
 }
 
