@@ -24,8 +24,7 @@ const jobSchema = new mongoose.Schema({
       ref: "Application",
     }
   ]
-  // ❌ remove the old "application: null" field completely
-});
+},{ timestamps: true });
 
 const Job = mongoose.model("Job", jobSchema);
 export default Job;
