@@ -92,3 +92,38 @@ export const deleteJob = async (req, res) => {
     res.status(500).json({ message: "Server error", success: false });
   }
 };
+
+export const updateJob = async (req, res) => {
+  try {
+    const { title, description, requirements, location, salary, jobType, position, experience } = req.body;
+
+    const updateData = {};
+    if (title) updateData.title = title;
+    if (description) updateData.description = description;
+    if (requirements) {
+      updateData.requirements = Array.isArray(requirements)
+        ? requirements
+        : requirements.split(",").map((r) => r.trim());
+    }
+    if (location) updateData.location = location;
+    if (salary) updateData.salary = Number(salary);
+    if (jobType) updateData.jobType = jobType;
+    if (position) updateData.position = position;
+    if (experience) updateData.experience = Number(experience);
+
+    const job = await Job.findOneAndUpdate(
+      { _id: req.params.id, created_by: req.id }, // only owner can update
+      updateData,
+      { new: true, runValidators: true }
+    ).populate("company");
+
+    if (!job) {
+      return res.status(404).json({ message: "Job not found", success: false });
+    }
+
+    res.status(200).json({ message: "Job updated successfully", success: true, job });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error", success: false });
+  }
+};
