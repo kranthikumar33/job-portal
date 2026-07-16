@@ -17,7 +17,7 @@ export const postJob = async (req, res) => {
       jobType,
       company: companyId,
       position,
-      experience,           // ✅ fixed: was experienceLevel (not in schema)
+      experience,           
       created_by: userId,
     });
     res.status(201).json({ message: "Job posted successfully", success: true, job });
@@ -30,7 +30,7 @@ export const postJob = async (req, res) => {
 export const getAllJobs = async (req, res) => {
   try {
     const keyword = req.query.keyword || "";
-    const query = {           // ✅ fixed: added missing {}
+    const query = {           
       $or: [
         { title: { $regex: keyword, $options: "i" } },
         { description: { $regex: keyword, $options: "i" } },
